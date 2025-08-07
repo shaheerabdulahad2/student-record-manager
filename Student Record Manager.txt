@@ -1,0 +1,88 @@
+# Project: Student Record Manager
+
+# Step 1: Initialize the dictionary
+student_record = {}
+
+# Step 2: Show menu
+def show_menu():
+    print("\n------- STUDENT RECORD MANAGER -------")
+    print("1. Add New Student")
+    print("2. Search Student")
+    print("3. View All Students")
+    print("4. Edit Student")
+    print("5. Delete Student")
+    print("6. Exit")
+
+# Step 3: Add new student
+def add_student():
+    name = input("Enter student name: ")
+    age = input("Enter student age: ")
+    grade = input("Enter student grade: ")
+
+    student_record[name] = {"age": age, "grade": grade}
+    print("✅ Student added successfully.")
+
+# Step 4: Search student
+def search_student():
+    name = input("Enter the name of the student to search: ")
+    if name in student_record:
+        print(f"\nName: {name}")
+        print(f"Age: {student_record[name]['age']}")
+        print(f"Grade: {student_record[name]['grade']}")
+    else:
+        print("❌ Student not found.")
+
+# Step 5: View all students
+def view_all():
+    if not student_record:
+        print("📭 No student records found.")
+        return
+
+    print("\nName\t\tAge\tGrade")
+    print("-" * 30)
+    for name, details in student_record.items():
+        print(f"{name}\t\t{details['age']}\t{details['grade']}")
+
+# Step 6: Edit student
+def edit_student():
+    name = input("Enter the name of the student to edit: ")
+    if name in student_record:
+        new_name = input("Enter new name: ")
+        age = input("Enter new age: ")
+        grade = input("Enter new grade: ")
+
+        student_record.pop(name)
+        student_record[new_name] = {"age": age, "grade": grade}
+        print("✅ Student updated successfully.")
+    else:
+        print("❌ Student not found.")
+
+# Step 7: Delete student
+def delete_student():
+    name = input("Enter the name of the student to delete: ")
+    if name in student_record:
+        del student_record[name]
+        print("🗑️ Student deleted successfully.")
+    else:
+        print("❌ Student not found.")
+
+# Step 8: Main program loop
+while True:
+    show_menu()
+    choice = input("Enter your choice (1-6): ")
+
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        search_student()
+    elif choice == "3":
+        view_all()
+    elif choice == "4":
+        edit_student()
+    elif choice == "5":
+        delete_student()
+    elif choice == "6":
+        print("👋 Exiting the program. Goodbye!")
+        break
+    else:
+        print("⚠️ Invalid choice. Please try again.")
